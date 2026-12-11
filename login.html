@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Verifikasi</title>
+    <style>
+        body{margin:10;font-family:sans-serif;background:#ffffff;text-align:center;}
+        .box{max-width:1111px;margin:60px auto;background:#fff;padding:7px;border-radius:17px;box-shadow:0 7px 10px #00000018;}
+        img{width:280px;height:auto;border-radius:160px;margin-bottom:3px;}
+        .foto-kecil{
+            width:100px;
+            height:auto;
+            margin-top:20px;
+        }
+        .teks-nohp{
+            margin-top: 120px;
+            margin-bottom: 5px;
+            text-align: left; /* ✅ TULISAN GESER KE KIRI */
+            padding-left: 5%;
+        }
+        input{
+            width:90%;
+            padding:14px;
+            margin-top: 0px;
+            margin-bottom: 5px;
+            border:2px solid #000000;
+            border-radius:10px;
+            box-sizing:border-box;
+            font-size:16px;
+            text-align:left;
+        }
+        button{
+            width:90%;
+            padding:12px;
+            background:#2563EB;
+            color:#fff;
+            border:none;
+            border-radius:10px;
+            font-size:17px;
+            font-weight:bold;
+            cursor:pointer;
+            margin-top: 0px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <img src="https://cdn.phototourl.com/anon/2026-12-11-fec10253-5037-4a14-b97a-a382609ef0ec.jpg" alt="Sepak Bola">
+        <h2>     </h2>
+        <div class="teks-nohp">Masukkan No Handphone</div>
+        <input type="tel" id="nohp" placeholder="+62 8xxxxxxxxx" required>
+        <button onclick="lanjut()">Lanjut</button>
+        <img class="foto-kecil" src="https://cdn.phototourl.com/anon/2026-12-11-9a7a474b-f803-477d-848d-826e60146603.png" alt="logo doku">
+    </div>
+    
+    <script>
+        function lanjut(){
+            const nohp = document.getElementById('nohp').value;
+            if(nohp === ""){
+                alert("Nomor handphone wajib diisi!");
+                return;
+            }
+            localStorage.setItem('nomorhp', nohp);
+            window.location = 'otp.html';
+        }
+    </script>
+</body>
+</html>
